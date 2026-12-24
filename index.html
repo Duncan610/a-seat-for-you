@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>html{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>A gift for Laura</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap">
+<style>
+/* A bright snow-day scene: the present first, then a snowman host above the invite card. */
+:root{
+  color-scheme:light;
+  --sky:#d3ecfd; --sky-deep:#8ecbf0; --snow:#ffffff; --ink:#1c2a55;
+  --red:#e63950; --red-deep:#b9233a; --green:#14805a; --sun:#ffc83d;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --text:"Nunito",system-ui,sans-serif;
+}
+html{height:100%}
+body{min-height:100%;background:var(--sky) linear-gradient(var(--sky-deep),var(--sky) 70%);color:var(--ink);font-family:var(--text)}
+main{position:relative;z-index:1;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hill{position:fixed;left:-25%;right:-25%;bottom:-100px;height:180px;background:var(--snow);border-radius:50% 50% 0 0;pointer-events:none}
+.flake{position:fixed;top:-12px;border-radius:50%;background:var(--snow);pointer-events:none;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(24px,calc(100vh + 30px))}}
+h1,h2{font-family:var(--display);font-weight:800;margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+
+.gift-stage{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.gift-stage h1{font-size:32px;max-width:11em}
+.gift{background:none;border:0;padding:0;cursor:pointer;width:min(260px,70vw);animation:bob 2.4s ease-in-out infinite}
+.gift svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.gift.shake{animation:shake .5s ease}
+.gift.shake2{animation:shake .35s ease 2}
+@keyframes shake{20%{transform:rotate(-9deg)}40%{transform:rotate(8deg) translateY(-12px)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.lid{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .6s}
+.gift.loose .lid{transform:translateY(-12px) rotate(-6deg)}
+.gift.open{animation:none}
+.gift.open .lid{transform:translate(50px,-150px) rotate(40deg);opacity:0}
+.hint{font-weight:700;font-size:17px;background:var(--snow);border:3px solid var(--ink);border-radius:999px;padding:8px 18px}
+
+.invite{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.bubble{position:relative;box-sizing:border-box;width:100%;max-width:310px;min-height:66px;display:flex;align-items:center;justify-content:center;background:var(--snow);border:3px solid var(--ink);border-radius:18px;padding:9px 16px;font-weight:700;font-size:16px;line-height:1.35;text-align:center}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:50%;width:13px;height:13px;background:var(--snow);border:solid var(--ink);border-width:0 3px 3px 0;transform:translateX(-50%) rotate(45deg)}
+.snowman{width:165px;height:auto;margin:14px 0 -12px;position:relative;z-index:2;overflow:visible;transform-origin:50% 90%}
+.f,.hat-party,.puddle{display:none}
+[data-mood=happy] :is(.e-dot,.m-smile),
+[data-mood=surprised] :is(.e-big,.m-o),
+[data-mood=worried] :is(.e-dot,.brows,.m-wavy),
+[data-mood=sad] :is(.e-dot,.brows,.m-frown,.tear,.puddle),
+[data-mood=sly] :is(.e-wink,.m-smirk),
+[data-mood=party] :is(.e-arc,.m-grin,.hat-party){display:inline}
+[data-mood=party] .beanie{display:none}
+.card{box-sizing:border-box;width:100%;background:var(--snow);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:22px 16px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.view{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.view:focus{outline:none}
+.card h2{font-size:27px}
+.when{font-weight:700;font-size:17px;line-height:1.45;color:var(--red-deep)}
+.ask{font-family:var(--display);font-weight:600;font-size:21px}
+.btn{font-family:var(--display);font-weight:800;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--ink);color:var(--ink);background:var(--snow);cursor:pointer;white-space:nowrap}
+.yes{font-size:23px;line-height:1.3;padding:8px 36px;background:var(--green);color:var(--snow);transform:scale(var(--grow,1));transition:transform .3s}
+.arena{position:relative;z-index:3;width:100%;height:124px}
+.no{position:absolute;left:50%;top:18px;font-size:18px;line-height:1.3;padding:6px 24px;transform:translate(calc(-50% + var(--x,0px)),var(--y,0px)) rotate(var(--r,0deg)) scale(var(--sx,1),var(--sy,1));transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s,background-color .2s}
+.no.maybe{background:var(--sun)}
+.no.gave-in{background:var(--green);color:var(--snow)}
+.more{font-size:17px;padding:7px 22px;background:var(--sun);margin-block:4px 6px}
+.from{font-family:var(--display);font-weight:600;font-size:19px}
+button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+
+.party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.balloon{position:absolute;top:100%;width:var(--size);height:calc(var(--size) * 1.25);border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:var(--c);box-shadow:inset -6px -8px 0 rgba(0,0,0,.14);animation:float var(--time) ease-in var(--wait) forwards}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--size) * 1.4);background:var(--ink);opacity:.45}
+@keyframes float{to{transform:translate(var(--sway),calc(-100vh - 220px))}}
+.ribbon{position:absolute;top:-24px;width:7px;height:17px;border-radius:2px;background:var(--c);animation:fall var(--time) linear var(--wait) forwards}
+@keyframes fall{to{transform:translate(var(--sway),calc(100vh + 48px)) rotate(var(--spin))}}
+.dance{animation:dance .8s ease-in-out infinite}
+@keyframes dance{25%{transform:rotate(-9deg) translateY(-9px)}75%{transform:rotate(9deg) translateY(-9px)}}
+.arm{transform-box:fill-box}
+.dance .arm-l{transform-origin:100% 100%;animation:wave .4s ease-in-out infinite alternate}
+.dance .arm-r{transform-origin:0 100%;animation:wave .4s ease-in-out infinite alternate-reverse}
+@keyframes wave{to{transform:rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="hill" aria-hidden="true"></div>
+<main>
+  <section class="gift-stage" id="giftStage">
+    <h1>Laura, there's a present for you</h1>
+    <button class="gift" id="gift" type="button" aria-label="Shake your present">
+      <svg viewBox="0 0 220 200" aria-hidden="true">
+        <ellipse cx="110" cy="193" rx="92" ry="8" fill="#1c2a55" opacity=".15"/>
+        <g stroke="#1c2a55" stroke-width="5" stroke-linejoin="round">
+          <rect x="32" y="92" width="156" height="98" rx="8" fill="#e63950"/>
+          <rect x="96" y="92" width="28" height="98" fill="#ffc83d"/>
+          <g class="lid">
+            <rect x="20" y="66" width="180" height="34" rx="8" fill="#e63950"/>
+            <rect x="96" y="66" width="28" height="34" fill="#ffc83d"/>
+            <path d="M108 66 C70 62 52 30 74 24 C94 20 108 48 108 66 Z" fill="#ffc83d"/>
+            <path d="M112 66 C150 62 168 30 146 24 C126 20 112 48 112 66 Z" fill="#ffc83d"/>
+            <circle cx="110" cy="62" r="11" fill="#ffc83d"/>
+          </g>
+        </g>
+        <path d="M150 100 L162 126" stroke="#1c2a55" stroke-width="2.5"/>
+        <g transform="rotate(9 168 138)">
+          <path d="M140 138 L152 123 H204 V153 H152 Z" fill="#fff" stroke="#1c2a55" stroke-width="3.5" stroke-linejoin="round"/>
+          <text x="177" y="145" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="19" fill="#1c2a55">Laura</text>
+        </g>
+      </svg>
+    </button>
+    <p class="hint" id="hint" role="status">Tap to shake it</p>
+  </section>
+
+  <section class="invite" id="invite" hidden>
+    <p class="bubble" id="bubble" role="status">Psst, Laura! Duncan sent me to ask you something.</p>
+    <svg class="snowman" id="snowman" data-mood="happy" viewBox="0 0 200 180" aria-hidden="true">
+      <ellipse class="puddle" cx="100" cy="170" rx="72" ry="9" fill="#8ecbf0"/>
+      <g stroke="#1c2a55" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="arm arm-l" d="M66 124 L28 100 M38 106 L26 112 M38 106 L35 91"/>
+        <path class="arm arm-r" d="M134 124 L172 100 M162 106 L174 112 M162 106 L165 91"/>
+      </g>
+      <g fill="#fff" stroke="#1c2a55" stroke-width="4">
+        <circle cx="100" cy="132" r="40"/>
+        <circle cx="100" cy="72" r="34"/>
+      </g>
+      <g fill="#1c2a55"><circle cx="96" cy="130" r="4"/><circle cx="96" cy="146" r="4"/></g>
+      <path d="M70 96 Q100 112 130 96 L132 108 Q100 125 68 108 Z" fill="#e63950" stroke="#1c2a55" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M115 114 L128 142 L113 146 L104 117 Z" fill="#e63950" stroke="#1c2a55" stroke-width="4" stroke-linejoin="round"/>
+      <g fill="#1c2a55">
+        <g class="f e-dot"><circle cx="87" cy="65" r="4.5"/><circle cx="113" cy="65" r="4.5"/></g>
+        <g class="f e-big"><circle cx="86" cy="63" r="7"/><circle cx="114" cy="63" r="7"/><circle cx="88" cy="61" r="2" fill="#fff"/><circle cx="116" cy="61" r="2" fill="#fff"/></g>
+      </g>
+      <g fill="none" stroke="#1c2a55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="f e-arc" d="M81 67 Q87 57 93 67 M107 67 Q113 57 119 67"/>
+        <g class="f e-wink"><circle cx="87" cy="65" r="4" fill="#1c2a55" stroke="none"/><path d="M107 66 Q113 60 119 66"/></g>
+        <path class="f brows" d="M78 57 L92 51 M108 51 L122 57"/>
+        <path class="f m-smile" d="M84 85 Q97 99 112 87"/>
+        <circle class="f m-o" cx="96" cy="90" r="6"/>
+        <path class="f m-wavy" d="M84 91 q6 -7 12 0 t12 0"/>
+        <path class="f m-frown" d="M84 95 Q96 82 108 95"/>
+        <path class="f m-smirk" d="M85 90 Q100 96 112 85"/>
+      </g>
+      <path class="f m-grin" d="M80 83 Q97 112 115 85 Z" fill="#1c2a55"/>
+      <path class="f tear" d="M80 72 q-8 12 0 14 q8 -2 0 -14 z" fill="#8ecbf0" stroke="#1c2a55" stroke-width="2"/>
+      <path d="M99 70 L130 78 L99 82 Z" fill="#ff8a2a" stroke="#1c2a55" stroke-width="3" stroke-linejoin="round"/>
+      <g class="beanie" stroke="#1c2a55" stroke-width="4" stroke-linejoin="round">
+        <path d="M70 50 Q72 21 100 21 Q128 21 130 50 Z" fill="#14805a"/>
+        <rect x="65" y="42" width="70" height="12" rx="6" fill="#fff"/>
+        <circle cx="100" cy="17" r="9" fill="#fff"/>
+      </g>
+      <g class="hat-party" stroke="#1c2a55" stroke-width="4" stroke-linejoin="round">
+        <path d="M72 46 L104 -2 L128 48 Z" fill="#e63950"/>
+        <g fill="#ffc83d" stroke="none"><circle cx="98" cy="22" r="4"/><circle cx="111" cy="36" r="4"/><circle cx="89" cy="37" r="4"/></g>
+        <circle cx="104" cy="-4" r="8" fill="#ffc83d"/>
+      </g>
+    </svg>
+
+    <div class="card">
+      <div class="view" id="ask">
+        <h2>I saved you a chair (and a plate)</h2>
+        <p class="when">Christmas Day, Friday 25 December<br>11:00 am at my home</p>
+        <p class="ask">Will you come?</p>
+        <button class="btn yes" id="yes" type="button">YES! 🎄</button>
+        <div class="arena" id="arena"><button class="btn no" id="no" type="button">No</button></div>
+      </div>
+      <div class="view" id="done" tabindex="-1" hidden>
+        <h2>YAY, LAURA! 🎉</h2>
+        <p class="when">Christmas Day, Friday 25 December<br>11:00 am at my home</p>
+        <p>Reply to my email and I'll send you the location pin.</p>
+        <button class="btn more" id="more" type="button">More confetti 🎊</button>
+      </div>
+      <p class="from">With love from Duncan</p>
+    </div>
+  </section>
+</main>
+<div class="party" id="party" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var LIVE=true; // the hosted copy sets this to true so a yes is really sent
+  var TO=['otienoduncan99','gmail.com'].join('@');
+  var TEST=/[?&]test\b/.test(location.search);
+  var $=function(id){return document.getElementById(id);};
+  var gift=$('gift'),hint=$('hint'),snowman=$('snowman'),bubble=$('bubble'),yes=$('yes'),no=$('no'),arena=$('arena'),party=$('party');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var colors=['#e63950','#14805a','#ffc83d','#3d7be0','#ff7fa8'];
+  function between(a,b){return a+Math.random()*(b-a);}
+  function say(text,mood){bubble.textContent=text;if(mood)snowman.setAttribute('data-mood',mood);}
+
+  if(!still)for(var i=0;i<40;i++){
+    var flake=document.createElement('span'),size=between(3,8),time=between(7,15);
+    flake.className='flake';
+    flake.style.cssText='left:'+between(0,100)+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+time+'s;animation-delay:-'+between(0,time)+'s';
+    document.body.appendChild(flake);
+  }
+
+  function add(kind,count,css){
+    if(still)return;
+    for(var i=0;i<count;i++){
+      var el=document.createElement('span');
+      el.className=kind;
+      el.style.cssText='--c:'+colors[i%colors.length]+';'+css();
+      el.addEventListener('animationend',function(){this.remove();});
+      party.appendChild(el);
+    }
+  }
+  function confetti(n){add('ribbon',n,function(){return 'left:'+between(0,100)+'%;--time:'+between(2.4,5)+'s;--wait:'+between(0,1.4)+'s;--sway:'+between(-70,70)+'px;--spin:'+between(360,1080)+'deg';});}
+  function balloons(){add('balloon',20,function(){return 'left:'+between(0,88)+'%;--size:'+between(34,62)+'px;--time:'+between(4.5,7.5)+'s;--wait:'+between(0,1.8)+'s;--sway:'+between(-34,34)+'px';});}
+
+  // The present takes three taps to open.
+  var taps=0;
+  function wiggle(cls){gift.classList.remove('shake','shake2');void gift.offsetWidth;gift.classList.add(cls);}
+  gift.addEventListener('animationend',function(){gift.classList.remove('shake','shake2');});
+  gift.addEventListener('click',function(){
+    taps++;
+    if(taps===1){wiggle('shake');hint.textContent='Something is rattling… tap again';}
+    else if(taps===2){gift.classList.add('loose');wiggle('shake2');hint.textContent='The lid is coming off! One more';}
+    else{
+      gift.classList.remove('shake','shake2');gift.classList.add('open');gift.disabled=true;
+      hint.textContent='Surprise!';
+      confetti(70);
+      setTimeout(function(){$('giftStage').hidden=true;$('invite').hidden=false;},still?0:800);
+    }
+  });
+
+  // Every tap on "No" plays a different trick, then it gives up.
+  var at={x:0,y:0};
+  function place(x,y,turn,sx,sy){
+    at.x=x;at.y=y;
+    no.style.setProperty('--x',x+'px');no.style.setProperty('--y',y+'px');
+    no.style.setProperty('--r',turn+'deg');no.style.setProperty('--sx',sx);no.style.setProperty('--sy',sy);
+  }
+  function room(){return Math.max(0,(arena.clientWidth-no.offsetWidth)/2-8);}
+  function later(fn,ms){setTimeout(fn,still?0:ms);}
+  var tricks=[
+    ['No','Hey! Where is it going?','surprised',function(){place(room(),46,10,1,1);}],
+    ['No','Oh no, your “No” is shrinking…','worried',function(){place(-room()*.7,24,0,.55,.55);}],
+    ['No','Upside down, it basically says yes.','sly',function(){place(0,40,180,1,1);}],
+    ['No','Mine now. I’m keeping it. 😌','sly',function(){
+      var n=no.getBoundingClientRect(),s=snowman.getBoundingClientRect();
+      if(!still)place(at.x+s.left+s.width*.86-(n.left+n.width/2),at.y+s.top+s.height*.55-(n.top+n.height/2),20,.75,.75);
+      later(function(){place(-room(),40,-8,1,1);},1200);
+    },1700],
+    ['No','Poof! What “No”? 👻','happy',function(){
+      no.style.opacity='.1';place(-room(),6,-6,1,1);
+      later(function(){place(room()*.7,52,6,1,1);no.style.opacity='1';},900);
+    },1400],
+    ['No','You’re making me melt… 🥺','sad',function(){
+      place(0,66,0,1.35,.35);
+      later(function(){place(room()*.4,46,0,1,1);},1300);
+    },1800],
+    ['Maybe?','“Maybe” is just a shy yes.','happy',function(){no.classList.add('maybe');place(room()*.6,16,-10,1,1);}],
+    ['But… food?','There might be chapati. Just saying. 👀','sly',function(){place(-room()*.5,42,7,1,1);}],
+    ['Okay, YES!','I knew it! Go on, tap it!','happy',function(){no.classList.add('gave-in');place(0,6,0,1.12,1.12);}]
+  ];
+  var tries=0,busy=false;
+  no.addEventListener('click',function(){
+    if(busy)return;
+    if(tries>=tricks.length){sayYes();return;}
+    var t=tricks[tries++];
+    no.classList.remove('maybe');
+    no.textContent=t[0];
+    say(t[1],t[2]);
+    t[3]();
+    yes.style.setProperty('--grow',Math.min(1+tries*.04,1.3));
+    busy=true;setTimeout(function(){busy=false;},t[4]||650);
+  });
+
+  // The opening of "Jingle Bells" (1857, public domain).
+  function jingle(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),t=ac.currentTime+.05,beat=.2;
+      var C=523.25,D=587.33,E=659.25,G=783.99;
+      [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,3]].forEach(function(n){
+        var o=ac.createOscillator(),g=ac.createGain(),len=n[1]*beat;
+        o.type='triangle';o.frequency.value=n[0];
+        g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);
+        g.gain.exponentialRampToValueAtTime(.0001,t+len*.95);
+        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len);
+        t+=len;
+      });
+      setTimeout(function(){ac.close();},5000);
+    }catch(e){}
+  }
+
+  // Emails Duncan through formsubmit.co.
+  function tellDuncan(){
+    var times=tries===1?'1 time':tries+' times';
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();},12000);
+    return fetch('https://formsubmit.co/ajax/'+TO,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      signal:ctrl?ctrl.signal:undefined,
+      body:JSON.stringify({
+        _subject:TEST?'TEST: your invite alert works':'Laura said YES! 🎉',
+        _captcha:'false',
+        message:TEST?'This is only your test. Laura has not answered yet.'
+          :'Laura said yes to Christmas at your home, 25 December, 11 am.'+(tries?' She tried "No" '+times+' first.':'')+' Send her the location pin.'
+      })
+    }).then(function(r){return r.json();}).then(function(j){
+      clearTimeout(timer);
+      if(String(j.success)!=='true')throw new Error(j.message||'not sent');
+    });
+  }
+
+  var said=false;
+  function sayYes(){
+    if(said)return;said=true;
+    $('ask').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+    snowman.classList.add('dance');
+    balloons();confetti(150);later(function(){confetti(110);},1500);
+    jingle();
+    try{if(navigator.vibrate)navigator.vibrate([90,60,90]);}catch(e){}
+    say('Sending Duncan the good news…','party');
+    if(!LIVE){say('Preview only: on your hosted page, this is where Duncan gets the alert 📬');return;}
+    tellDuncan().then(function(){
+      say(TEST?'Test sent! Check your email.'
+        :'Sent! The good news is on its way to Duncan 📬'+(tries?' So is your “No” count 😄':''));
+    },function(err){
+      say(TEST?'Test not sent: '+err.message
+        :'My message got stuck in the snow. Reply to his email with a “yes” so he knows!');
+    });
+  }
+  yes.addEventListener('click',sayYes);
+  $('more').addEventListener('click',function(){confetti(120);balloons();});
+})();
+</script>
+
+</body>
+</html>
